@@ -1,6 +1,7 @@
 // Fetch wrapper. The access token lives only in memory; the refresh token is an httpOnly cookie
 // that JavaScript cannot read.
 let accessToken = null;
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://meetlite-backend-odoo.onrender.com').replace(/\/$/, '');
 let refreshPromise = null;
 const listeners = { onSession: () => {}, onExpired: () => {} };
 
@@ -22,7 +23,7 @@ async function send(path, { method = 'GET', body, auth = true } = {}) {
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE_URL}/api${path}`, {
       method,
       headers,
       credentials: 'include',
