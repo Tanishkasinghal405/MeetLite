@@ -15,7 +15,10 @@ const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', 12);
 const cookieOptions = () => ({
   httpOnly: true,
   secure: env.nodeEnv === 'production',
-  sameSite: 'lax',
+  // Cross-origin deployments (e.g. Vercel frontend → Render backend) require SameSite=None
+  // so the browser includes the cookie on cross-site requests. SameSite=None mandates Secure=true,
+  // which is already enforced in production. Fall back to 'lax' in local dev (same origin via proxy).
+  sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
   path: '/api/auth',
 });
 
