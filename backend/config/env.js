@@ -18,6 +18,7 @@ if (process.env.JWT_ACCESS_SECRET === process.env.JWT_REFRESH_SECRET) {
 }
 
 const list = (value = '') => value.split(',').map((v) => v.trim()).filter(Boolean);
+const clean = (value = '') => value.trim();
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -30,6 +31,6 @@ export const env = {
   refreshDays: Number(process.env.REFRESH_TOKEN_DAYS) || 7,
   stunUrls: list(process.env.STUN_URLS || 'stun:stun.l.google.com:19302'),
   turnUrls: list(process.env.TURN_URLS),
-  turnUsername: process.env.TURN_USERNAME || '',
-  turnCredential: process.env.TURN_CREDENTIAL || '',
+  turnUsername: clean(process.env.TURN_USERNAME),
+  turnCredential: clean(process.env.TURN_CREDENTIAL),
 };
