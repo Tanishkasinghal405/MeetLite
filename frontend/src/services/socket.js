@@ -1,9 +1,10 @@
 import { io } from 'socket.io-client';
 import { getValidToken } from './api.js';
 
-/** A new socket per meeting visit. The URL is omitted so it uses the page origin (Vite proxy). */
+/** A new socket per meeting visit. Falls back to the backend URL in production. */
 export function createMeetingSocket() {
-  return io(import.meta.env.VITE_SOCKET_URL || undefined, {
+  const url = import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || 'https://meetlite-backend-odoo.onrender.com';
+  return io(url, {
     autoConnect: false,
     forceNew: true,
     reconnectionDelayMax: 5000,
